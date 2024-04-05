@@ -7,6 +7,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox; 
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -65,10 +66,15 @@ public class MenuActions {
     		printWindow.setScene(scene);
     	});
     	
-    	// Set up layout
-    	VBox layout = new VBox(20);
-    	layout.getChildren().addAll(label, yesButton, noButton);
-    	layout.setAlignment(Pos.CENTER);
+    	// Set up button layout
+    	HBox buttonLayout = new HBox(10);
+    	buttonLayout.getChildren().addAll(label, yesButton, noButton);
+    	buttonLayout.setAlignment(Pos.CENTER);
+    	
+        // Set up layout
+        VBox layout = new VBox(20);
+        layout.getChildren().addAll(label, buttonLayout); // Add buttonLayout instead of yesButton and noButton
+        layout.setAlignment(Pos.CENTER);
     	
     	// Set up scene and show window
     	Scene scene = new Scene(layout, 250, 150);
@@ -124,10 +130,16 @@ public class MenuActions {
     		exitWindow.setScene(scene);
     	});
         
-    	// Set up layout
-    	HBox layout = new HBox(10);
-    	layout.getChildren().addAll(label, yesButton, noButton);
-    	layout.setAlignment(Pos.CENTER);
+    	// Set up button layout
+    	HBox buttonLayout = new HBox(10);
+    	buttonLayout.getChildren().addAll(label, yesButton, noButton);
+    	buttonLayout.setAlignment(Pos.CENTER);
+    	
+        // Set up layout
+        VBox layout = new VBox(20);
+        layout.getChildren().addAll(label, buttonLayout); // Add buttonLayout instead of yesButton and noButton
+        layout.setAlignment(Pos.CENTER);
+
     	
     	// Set up scene and show window
     	Scene scene = new Scene(layout, 300, 150);
