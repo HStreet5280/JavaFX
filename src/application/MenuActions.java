@@ -16,8 +16,6 @@ import javafx.stage.Stage;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
 import java.util.Random;
 
 public class MenuActions {
