@@ -16,8 +16,9 @@ public class Main extends Application {
     	TextArea textArea = new TextArea();
     	textArea.setPrefSize(300,200);
     	
-    	// Creating menu bar
+    	// Create a menu bar and set its random color
         MenuBar menuBar = JavaFXComponents.createMenuBar(textArea);
+        MenuActions.handleRandomColor(menuBar.getMenus().get(2), textArea); // menu at index 2 is the desired menu
 
         // Creating layout
         VBox root = new VBox();

@@ -26,7 +26,7 @@ public class JavaFXComponents {
         // Event handlers for menu items
         item1.setOnAction(event -> MenuActions.handleDateAndTime(textArea));
         item2.setOnAction(event -> MenuActions.handlePrintToFile(textArea));
-        item3.setOnAction(event -> MenuActions.handleRandomColor());
+        item3.setOnAction(event -> MenuActions.handleRandomColor(menu3, textArea));
         item4.setOnAction(event -> MenuActions.handleExit());
 
         // Creating menu bar and adding menus

@@ -7,13 +7,18 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Menu;
 import javafx.scene.layout.HBox; 
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import java.util.Random;
 
 public class MenuActions {
 	
@@ -98,10 +103,37 @@ public class MenuActions {
     }
     
 
-    public static void handleRandomColor() {
-        // Method for handling 'Randomly Changes the Window to a Hue of Green' action
-        System.out.println("Randomly Changes the Window to a Hue of Green");
+    public static void handleRandomColor(Menu menu, TextArea textArea) {
+        // Generate random green hue
+        Random rando = new Random();
+        double minHue = 85; // Minimum hue for green
+        double maxHue = 170; // Maximum hue for green
+        double hue;
+        do {
+            hue = minHue + rando.nextDouble() * (maxHue - minHue); // Generate hue within the green range
+        } while (hue >= 160 && hue <= 190); // Exclude hues of teal
+
+        // Generate random brightness while excluding black
+        double brightness;
+        do {
+            brightness = 0.2 + rando.nextDouble() * 0.8; // Generate brightness between 0.2 and 1.0
+        } while (brightness <= 0.05); // Exclude very dark colors close to black
+
+        Color color = Color.hsb(hue, 1.0, brightness);
+
+        // Set the color as the background of the menu
+        menu.setStyle("-fx-background-color: #" + color.toString().substring(2)); // Use substring(2) to remove 0x
+
+        // Set the color as the background of the text area
+        textArea.setStyle("-fx-control-inner-background: #" + color.toString().substring(2)); // Use substring(2) to remove 0x
+
+        // Set the title to the color code
+        String colorCode = String.format("#%02x%02x%02x", (int) (color.getRed() * 255), (int) (color.getGreen() * 255), (int) (color.getBlue() * 255));
+        menu.setText("All the Greens! (" + colorCode + ")");
     }
+
+
+
 
     public static void handleExit() {
         // Method for exiting the program
