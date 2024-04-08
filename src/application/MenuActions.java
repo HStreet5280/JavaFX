@@ -88,7 +88,7 @@ public class MenuActions {
     
     private static boolean saveToFile(String text) {
     	// Define the File Path
-    	String filePath = "C:/Users/stree/eclipse-workspace/csc372mod3/Mod3Saves.txt";
+    	String filePath = "C:/Users/stree/eclipse-workspace/csc372mod3/log.txt";
     	
     	// Write text to file
     	try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
