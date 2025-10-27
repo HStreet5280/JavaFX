@@ -1,0 +1,14 @@
+# Java compiled files
+*.class
+*.jar
+
+# IDE files
+.settings/
+*.iml
+.idea/
+*.vscode/
+
+# Logs and output folders
+bin/
+out/
+*.log
